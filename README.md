@@ -1,6 +1,6 @@
 # Explainable CKD Risk & Clinical Copilot
 
-**Live demo:** <PASTE YOUR STREAMLIT LINK>
+**Live demo:** https://ckd-copilot.streamlit.app/
 (If the app is asleep, click "Yes, get this app back up!" and wait about a minute.)
 
 > Educational project. Not medical advice and not a medical device.
@@ -14,7 +14,7 @@
 2. **Document assistant (RAG):** answers general kidney-health questions from CDC and KDIGO documents, always shows its sources, says "I don't know" when the documents do not cover the question, and refuses diagnosis and treatment questions.
 3. **Honest by design:** limitations and a medical disclaimer are shown in the app.
 
-**Why I built this:** [YOUR WORDS: 2 to 3 sentences]
+**Why I built this:** I wanted a project that shows more than a high score. Healthcare models need to explain themselves and stay safe, so I built a CKD risk model that shows why it predicts what it predicts, plus a document assistant that cites its sources, says "I don't know", and refuses medical advice. I also wanted to practise testing my own work honestly, including writing down where it fails.
 
 ## Results
 
@@ -50,7 +50,9 @@ The validation set is not a clean test, because I designed the safety rule after
 - The test set was used more than once across versions. This is noted in the evaluation files.
 - When I removed one source (see licensing), two question labels changed, and the reason is written in the CSV.
 
-**What I learned:** [YOUR WORDS: 3 bullets]
+**What I learned:** Near-perfect scores on a small, clean dataset need an honest explanation, so I prevented data leakage and wrote the limitations down.
+A retrieval system needs its own evaluation. Testing with separate dev and test questions showed weaknesses I would have missed by trying a few examples, like related-but-not-covered questions and unsafe questions phrased indirectly.
+Real projects have non-technical limits. I removed National Kidney Foundation content from the public index after reading its terms, and I learned to deploy from GitHub with pinned requirements.
 
 ## Data sources and licensing
 - UCI Chronic Kidney Disease dataset (UCI repository, id 336).
